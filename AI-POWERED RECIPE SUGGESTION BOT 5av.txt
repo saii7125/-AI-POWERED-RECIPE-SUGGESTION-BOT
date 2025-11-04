@@ -1,0 +1,29 @@
+import pandas as pd
+
+# Load dataset
+data = pd.read_csv("recipes.csv")
+
+# Get user input
+user_input = input("Enter ingredients you have (comma separated): ").lower()
+user_ingredients = [x.strip() for x in user_input.split(",")]
+
+# Function to calculate match score
+def match_score(recipe_ingredients, user_ingredients):
+    recipe_ingredients = [x.strip().lower() for x in recipe_ingredients.split(",")]
+    common = set(recipe_ingredients) & set(user_ingredients)
+    return len(common)
+
+# Find best matches
+data["score"] = data["ingredients"].apply(lambda x: match_score(x, user_ingredients))
+data = data.sort_values(by="score", ascending=False)
+
+# Show top recipes
+print("\n Recipe Suggestions for You:\n ")
+for i, row in data.head(3).iterrows():
+    if row["score"] > 0:
+        print(f"{row['name']}")
+        print(f"Ingredients: {row['ingredients']}")
+        print(f"Instructions: {row['instructions']}\n")
+
+if data["score"].max() == 0:
+    print("Sorry, no recipes match your ingredients. Try adding more!")

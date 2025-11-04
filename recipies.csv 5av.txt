@@ -1,0 +1,6 @@
+name,ingredients,instructions
+Pancakes,"flour, milk, egg, sugar, baking powder","Mix ingredients, pour on pan, and cook until golden."
+Omelette,"egg, salt, pepper, onion","Beat eggs, add onion and pepper, and cook in a pan."
+Fruit Salad,"apple, banana, orange, honey","Chop fruits, mix with honey, and serve fresh."
+Grilled Cheese Sandwich,"bread, butter, cheese","Butter bread, place cheese, and grill until crispy."
+Tomato Pasta," ","Boil pasta, prepare tomato sauce, mix and serve."
